@@ -1,0 +1,30 @@
+! SW-R1 (AS 65001) - trimmed for emulator use
+! Interface names are from the physical build (Catalyst 3650).
+! Change them to match your emulator image if they differ.
+! Requires a Layer 3 switch image (routed port + ip routing).
+enable
+configure terminal
+!
+hostname SW-R1
+no ip domain lookup
+ip routing
+!
+interface Loopback0
+ ip address 1.1.1.1 255.255.255.255
+!
+interface GigabitEthernet1/0/1
+ no switchport
+ ip address 10.0.0.1 255.255.255.252
+ no shutdown
+!
+router ospf 1
+ router-id 1.1.1.1
+ network 0.0.0.0 255.255.255.255 area 0
+!
+router bgp 65001
+ bgp log-neighbor-changes
+ network 1.1.1.1 mask 255.255.255.255
+ neighbor 3.3.3.3 remote-as 65001
+ neighbor 3.3.3.3 update-source Loopback0
+!
+end

@@ -1,0 +1,34 @@
+! R4 (AS 65002) - trimmed for emulator use
+! Interface names are from the physical build (ISR 4331).
+! Change them to match your emulator image if they differ.
+enable
+configure terminal
+!
+hostname R4
+no ip domain lookup
+!
+interface Loopback0
+ ip address 4.4.4.4 255.255.255.255
+!
+interface GigabitEthernet0/0/0
+ ip address 10.0.0.9 255.255.255.252
+ no shutdown
+!
+interface GigabitEthernet0/0/1
+ ip address 10.0.0.6 255.255.255.252
+ no shutdown
+!
+router ospf 1
+ router-id 4.4.4.4
+ passive-interface GigabitEthernet0/0/1
+ network 0.0.0.0 255.255.255.255 area 0
+!
+router bgp 65002
+ bgp log-neighbor-changes
+ network 10.0.0.8 mask 255.255.255.252
+ neighbor 2.2.2.2 remote-as 65002
+ neighbor 2.2.2.2 update-source Loopback0
+ neighbor 2.2.2.2 next-hop-self
+ neighbor 10.0.0.5 remote-as 65001
+!
+end

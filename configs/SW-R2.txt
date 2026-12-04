@@ -1,0 +1,30 @@
+! SW-R2 (AS 65002) - trimmed for emulator use
+! Interface names are from the physical build (Catalyst 3650).
+! Change them to match your emulator image if they differ.
+! Requires a Layer 3 switch image (routed port + ip routing).
+enable
+configure terminal
+!
+hostname SW-R2
+no ip domain lookup
+ip routing
+!
+interface Loopback0
+ ip address 2.2.2.2 255.255.255.255
+!
+interface GigabitEthernet1/0/1
+ no switchport
+ ip address 10.0.0.10 255.255.255.252
+ no shutdown
+!
+router ospf 1
+ router-id 2.2.2.2
+ network 0.0.0.0 255.255.255.255 area 0
+!
+router bgp 65002
+ bgp log-neighbor-changes
+ network 2.2.2.2 mask 255.255.255.255
+ neighbor 4.4.4.4 remote-as 65002
+ neighbor 4.4.4.4 update-source Loopback0
+!
+end
