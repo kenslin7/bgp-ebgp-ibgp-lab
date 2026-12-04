@@ -1,7 +1,6 @@
-! SW-R1 (AS 65001) - trimmed for emulator use
+! SW-R1 (AS 65001) - Output omitted for readability and emulator usage. 
 ! Interface names are from the physical build (Catalyst 3650).
 ! Change them to match your emulator image if they differ.
-! Requires a Layer 3 switch image (routed port + ip routing).
 enable
 configure terminal
 !
