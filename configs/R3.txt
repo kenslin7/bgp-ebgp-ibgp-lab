@@ -1,4 +1,4 @@
-! R3 (AS 65001) - trimmed for emulator use
+! R3 (AS 65001) - Output omitted for readability and emulator usage. 
 ! Interface names are from the physical build (ISR 4331).
 ! Change them to match your emulator image if they differ.
 enable
